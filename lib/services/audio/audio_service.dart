@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
+import 'web_audio_impl.dart';
+
 /// Sound effects bundled in assets/audio.
 enum Sfx { eat, grow, boost, crash, gameOver, click, achievement, kill, wave }
 
@@ -13,6 +15,7 @@ class AudioService {
     : _channel = channel ?? const MethodChannel('snake_arena/audio');
 
   final MethodChannel _channel;
+  final WebAudio? _web = kIsWeb && WebAudio.supported ? WebAudio() : null;
   bool soundEnabled = true;
   bool _musicEnabled = true;
   bool _inBackground = false;
@@ -29,6 +32,12 @@ class AudioService {
     final gap = _minGapMs[sfx] ?? 0;
     if (gap > 0 && now - (_lastPlayed[sfx] ?? 0) < gap) return;
     _lastPlayed[sfx] = now;
+    if (_web != null) {
+      // Browsers block music until the first tap; retry it on any sound.
+      if (_musicEnabled && !_inBackground) _web.musicStart();
+      _web.play(sfx.name);
+      return;
+    }
     _invoke('play', sfx.name);
   }
 
@@ -42,8 +51,14 @@ class AudioService {
     await _syncMusic();
   }
 
-  Future<void> _syncMusic() =>
-      _invoke(_musicEnabled && !_inBackground ? 'musicStart' : 'musicStop');
+  Future<void> _syncMusic() async {
+    final on = _musicEnabled && !_inBackground;
+    if (_web != null) {
+      on ? _web.musicStart() : _web.musicStop();
+      return;
+    }
+    await _invoke(on ? 'musicStart' : 'musicStop');
+  }
 
   Future<void> _invoke(String method, [Object? args]) async {
     try {

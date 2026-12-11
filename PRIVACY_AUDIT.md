@@ -85,3 +85,24 @@ separately). *Settings → Reset Progress* deletes the stats and daily keys
 domains, no collected data types, and the required-reason API
 `NSPrivacyAccessedAPICategoryUserDefaults` with reason `CA92.1` (app-only
 UserDefaults access).
+
+## 8. Web version (GitHub Pages)
+
+The browser build at https://sameer348.github.io/SNAKE-ARENA/play/ uses the
+same code. Differences from iOS:
+
+- Built with `--no-web-resources-cdn`, so the Flutter engine (CanvasKit) and
+  fonts are served from the same GitHub Pages site — no request to Google's
+  CDN or any third party.
+- Sound uses the browser's `Audio` element (`lib/services/audio/web_audio.dart`)
+  loading the game's own bundled files from the same site.
+- Progress is saved by `shared_preferences_web` in the browser's
+  `localStorage`; nothing is uploaded.
+- The website pages (`site/`) are plain HTML/CSS with no scripts, cookies,
+  analytics or embeds.
+- GitHub Pages, as the host, may keep standard server logs (e.g. IP address);
+  this is disclosed in the privacy policy.
+- Verified on the live site: every request the game made (engine, fonts,
+  audio) went to sameer348.github.io only. Flutter can fetch a fallback font
+  from fonts.gstatic.com if text needs a glyph missing from the bundled fonts;
+  the game's own text (Latin letters, digits, basic symbols) does not.

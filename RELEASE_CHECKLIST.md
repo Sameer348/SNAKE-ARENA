@@ -17,7 +17,7 @@
 
 1. **Bundle ID** — in Xcode (Runner → Signing & Capabilities) change `com.snakearena.snakeArena` to your own ID, e.g. `com.<you>.snakearena`, and select your Team.
 2. **Register the app** in App Store Connect with that bundle ID; check the name is available.
-3. **Host the privacy policy** (`store/PRIVACY_POLICY.md`) — e.g. enable GitHub Pages — and add the URL plus a support URL.
+3. ~~Host the privacy policy~~ — done: privacy https://sameer348.github.io/SNAKE-ARENA/privacy/ · support https://sameer348.github.io/SNAKE-ARENA/support/ · marketing https://sameer348.github.io/SNAKE-ARENA/ (GitHub Pages, `gh-pages` branch; redeploy with `./tool/deploy_pages.sh`).
 4. **Archive & upload**:
    ```bash
    flutter build ipa --release

@@ -16,9 +16,9 @@ are Apple's; counts are noted where they matter.
 | Bundle ID | `com.snakearena.snakeArena` (placeholder: change to your own reverse-domain ID before upload) |
 | Version / build | 1.0.0 (1) |
 | Copyright | © 2026 *your name or company* |
-| Support URL | *required: e.g. your GitHub repo or a simple support page* |
-| Marketing URL | optional |
-| Privacy Policy URL | *required: host `store/PRIVACY_POLICY.md` (e.g. GitHub Pages) and paste the link* |
+| Support URL | https://sameer348.github.io/SNAKE-ARENA/support/ |
+| Marketing URL | https://sameer348.github.io/SNAKE-ARENA/ |
+| Privacy Policy URL | https://sameer348.github.io/SNAKE-ARENA/privacy/ |
 
 > Before submitting, search the App Store for the name. If "Snake Arena" is taken,
 > try "Snake Arena: Neon Survival", "Neon Snake Arena" or "Coil Arena".

@@ -6,6 +6,10 @@ An original, premium neon snake survival arcade game for iOS, built with
 Flutter. Eat glowing orbs, grow, boost, cut off smart AI rivals and turn them
 into a feast — **fully offline, with no ads, no account and no tracking.**
 
+### ▶ [Play it in your browser](https://sameer348.github.io/SNAKE-ARENA/play/)
+
+Website: [https://sameer348.github.io/SNAKE-ARENA/](https://sameer348.github.io/SNAKE-ARENA/) · [Privacy Policy](https://sameer348.github.io/SNAKE-ARENA/privacy/) · [Support](https://sameer348.github.io/SNAKE-ARENA/support/)
+
 <p align="center">
   <img src="store/screenshots/iphone_6.9/01_gameplay.png" width="180">
   <img src="store/screenshots/iphone_6.9/02_home.png" width="180">
@@ -61,6 +65,8 @@ lib/
   services/                  storage, audio + haptics, progression + daily challenges
   widgets/                   buttons, panels, joystick, snake preview, logo, backgrounds
 ios/Runner/                  AudioBridge.swift, PrivacyInfo.xcprivacy, icons, launch screen
+site/                        website: landing, privacy policy, support (GitHub Pages)
+web/                         web build shell (index.html, icons, manifest)
 store/                       App Store listing, privacy policy, icon, feature graphic, screenshots
 tool/                        sound generator, icon/brand renderer, screenshot renderer
 test/                        unit, widget and game tests
@@ -85,6 +91,21 @@ python3 tool/generate_sounds.py                 # audio
 flutter test tool/render_assets_test.dart && python3 tool/make_icons.py   # icon + launch image
 flutter test tool/screenshots_test.dart         # App Store screenshots
 ```
+
+## Web version & website
+
+The same game runs in the browser (touch joystick on phones; mouse or
+arrow keys / WASD to steer and Space, Shift or mouse button to boost on
+computers; Esc / P pauses). Sound uses the browser's built-in `Audio`
+element — no extra packages — and progress is saved in the browser's local
+storage.
+
+```bash
+./tool/deploy_pages.sh             # build web + site and push to gh-pages
+./tool/deploy_pages.sh --no-push   # only assemble build/pages/
+```
+
+Live at https://sameer348.github.io/SNAKE-ARENA/ (game at `/play/`).
 
 ## Tests
 

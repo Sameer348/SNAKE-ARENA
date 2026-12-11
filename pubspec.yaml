@@ -1,0 +1,28 @@
+name: snake_arena
+description: "Snake Arena - an offline, ad-free neon snake survival arcade game."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.0
+
+# Privacy-first dependency policy: the only runtime package is the
+# first-party (flutter.dev) shared_preferences plugin, used to keep progress
+# and settings on the device. No ads, analytics, tracking, Firebase,
+# networking, login or purchase packages. Audio and haptics use small
+# native/iOS-built-in APIs (see ios/Runner/AudioBridge.swift).
+dependencies:
+  flutter:
+    sdk: flutter
+  shared_preferences: ^2.5.6
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/audio/

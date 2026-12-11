@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="/SNAKE-ARENA/play/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="description" content="Snake Arena — a neon snake survival game. Eat orbs, grow, outsmart AI rivals. No ads, no tracking, no sign-up.">
+  <meta name="theme-color" content="#050814">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Snake Arena">
+  <meta property="og:title" content="Snake Arena — play in your browser">
+  <meta property="og:description" content="Neon snake survival vs smart AI rivals. Free, no ads, no tracking.">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
+  <title>Snake Arena</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #050814; overflow: hidden; touch-action: none; }
+    #splash { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #8C9BC7; transition: opacity .4s; }
+    #splash img { width: 120px; height: 120px; border-radius: 28px; box-shadow: 0 0 40px rgba(57,255,136,.35); }
+    #splash h1 { margin: 22px 0 4px; font-size: 30px; font-weight: 900; letter-spacing: 3px; font-style: italic;
+      background: linear-gradient(90deg,#39FF88,#2EE6FF); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    #splash p { margin: 0; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; }
+    .bar { margin-top: 22px; width: 160px; height: 4px; border-radius: 2px; background: #1a2550; overflow: hidden; }
+    .bar i { display: block; height: 100%; width: 40%; background: linear-gradient(90deg,#39FF88,#2EE6FF);
+      animation: load 1.1s ease-in-out infinite; }
+    @keyframes load { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
+  </style>
+</head>
+<body>
+  <div id="splash">
+    <img src="icons/Icon-192.png" alt="">
+    <h1>SNAKE ARENA</h1>
+    <p>Loading…</p>
+    <div class="bar"><i></i></div>
+  </div>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var s = document.getElementById('splash');
+      s.style.opacity = '0';
+      setTimeout(function () { s.remove(); }, 450);
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
